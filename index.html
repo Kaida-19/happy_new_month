@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy September 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url(sept.jpg);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      object-fit: fill;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+      color: white;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+      animation: fadeIn 3s ease-in-out;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 1em;
+      background: #ff4081;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e91e63;
+      transform: scale(1.1);
+    }
+
+    /* Floating balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px;
+      height: 60px;
+      background: #ff4081;
+      border-radius: 50%;
+      animation: floatUp 10s infinite ease-in;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 50px;
+      background: #333;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Happy New Month, September! 🎉</h1>
+    <p>May this month bring joy, success, and endless opportunities 💫</p>
+    <button onclick="celebrate()">Celebrate</button>
+  </div>
+
+  <script>
+    function celebrate() {
+      // Create floating balloons
+      for (let i = 0; i < 15; i++) {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * window.innerWidth + "px";
+        balloon.style.background = getRandomColor();
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+          balloon.remove();
+        }, 10000);
+      }
+
+      // Add confetti
+      for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.style.position = "absolute";
+        confetti.style.width = "8px";
+        confetti.style.height = "8px";
+        confetti.style.background = getRandomColor();
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = "-10px";
+        confetti.style.opacity = "0.7";
+        confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear`;
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    function getRandomColor() {
+      const colors = ["#ff4081", "#3f51b5", "#4caf50", "#ff9800", "#9c27b0"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // Falling confetti animation
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(720deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
